@@ -13,7 +13,7 @@ resource "aws_lambda_layer_version" "openai_layer" {
   layer_name               = "openai_layer"
   filename                 = "${path.module}/../lambdas/layer/layer.zip"
   description              = "OpenAI layer"
-  compatible_runtimes      = ["nodejs22.x"]
+  compatible_runtimes      = ["nodejs24.x"]
   compatible_architectures = ["x86_64"]
 }
 
@@ -23,7 +23,7 @@ resource "aws_lambda_function" "processor_lambda" {
   filename      = data.archive_file.processor_lambda.output_path
   code_sha256   = data.archive_file.processor_lambda.output_base64sha256
 
-  runtime = "nodejs22.x"
+  runtime = "nodejs24.x"
   handler = "index.handler"
   timeout = 180
 
